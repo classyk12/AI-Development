@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AISetupDemo/AISetupDemo.csproj" />
+  <Project Path="DotNetAI.API/DotNetAI.API.csproj" Id="0ca78fab-77dd-465e-832b-027ab52293ed" />
+</Solution>
