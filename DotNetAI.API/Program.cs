@@ -4,11 +4,12 @@ using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Load configuration from appsettings.json
-var config = new ConfigurationBuilder()
-    .SetBasePath(Directory.GetCurrentDirectory())
-    .AddJsonFile("appsettings.json")
-    .Build();
+// Configuration is already loaded from:
+// 1. appsettings.json
+// 2. appsettings.{Environment}.json
+// 3. Environment variables
+// 4. User secrets (in development)
+// 5. launchsettings.json (via ASPNETCORE_* env vars)
 
 // Add services to the container.
 
@@ -17,9 +18,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 // Create and initialize Azure OpenAI client
-var endpoint = config["AzureOpenAI:Endpoint"];
-var apiKey = config["AzureOpenAI:ApiKey"];
-var deploymentName = config["AzureOpenAI:DeploymentName"];
+var endpoint = builder.Configuration["AzureOpenAI:Endpoint"];
+var apiKey = builder.Configuration["AzureOpenAI:ApiKey"];
 
 // Validate that required configuration is present
 if (string.IsNullOrEmpty(endpoint) || string.IsNullOrEmpty(apiKey))
